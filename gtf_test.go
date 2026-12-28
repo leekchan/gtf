@@ -493,3 +493,13 @@ func TestInjectWithPrefix(t *testing.T) {
 	CustomParseTest(originalFuncMap, &buffer, "{{ 13 | gtf_ordinal }}", "")
 	AssertEqual(t, &buffer, "13th")
 }
+
+func TestDefaultMissingMapKey(t *testing.T) {
+	var buffer bytes.Buffer
+	data := map[string]interface{}{"someobject": map[string]interface{}{}}
+	const body = `{{ .someobject.SomeKey | default "N/A" }}`
+	ParseTest(&buffer, body, data)
+	AssertEqual(t, &buffer, "N/A")
+	TextTemplateParseTest(&buffer, body, data)
+	AssertEqual(t, &buffer, "N/A")
+}
