@@ -40,6 +40,8 @@ var GtfTextFuncMap = textTemplate.FuncMap{
 
 		v := reflect.ValueOf(value)
 		switch v.Kind() {
+		case reflect.Invalid:
+			return arg
 		case reflect.String, reflect.Slice, reflect.Array, reflect.Map:
 			if v.Len() == 0 {
 				return arg
